@@ -41,7 +41,9 @@ export const useEtherStore = defineStore('ether', () => {
   }
 
   async function getContract(web3: any) {
-    const data = await fetch('./public/contracts/MyKisah.json').then((res) => res.json()) // Ganti dengan compile json anda
+    const env = (import.meta as any)?.env?.MODE ?? process.env.NODE_ENV
+    const basePath = env === 'development' ? './public' : './'
+    const data = await fetch(`${basePath}/contracts/MyKisah.json`).then((res) => res.json()) // Ganti dengan compile json anda
     const contract = await new web3.eth.Contract(data.abi, '0xfa454deeec591c129a3a6f2251cf07308c4ffa46') // Ganti dengan alamat kontrak Anda
     return contract
   }
